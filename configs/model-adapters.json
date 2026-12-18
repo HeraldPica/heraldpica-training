@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "heraldpica-training-adapters-v1",
+  "policy": "Training adapts model-repository local entry points only; it owns no loss, sampler or training algorithm and is never required for local model execution.",
+  "adapters": [
+    {
+      "id": "ocr-rec-local",
+      "repository": "heraldpica-ocr",
+      "entrypoint": "scripts/train_recog.py",
+      "required_arguments": [
+        "--train",
+        "--val",
+        "--charset",
+        "--output"
+      ],
+      "optional_arguments": [
+        "--epochs",
+        "--batch-size",
+        "--learning-rate",
+        "--label-smoothing",
+        "--seed",
+        "--device",
+        "--max-steps"
+      ],
+      "scheduler_required": false,
+      "adaptation_status": "verified-local-smoke"
+    },
+    {
+      "id": "lm-tiny-local-smoke",
+      "repository": "heraldpica-lm",
+      "entrypoint": "scripts/train_tiny.py",
+      "required_arguments": [
+        "--train",
+        "--valid",
+        "--output"
+      ],
+      "optional_arguments": [
+        "--epochs",
+        "--batch-size",
+        "--learning-rate",
+        "--seed",
+        "--device",
+        "--max-steps"
+      ],
+      "scheduler_required": false,
+      "adaptation_status": "verified-local-smoke"
+    },
+    {
+      "id": "vlm-fusion-head",
+      "repository": "heraldpica-vlm",
+      "entrypoint": "configs/fusion-head.yaml",
+      "required_arguments": [],
+      "optional_arguments": [],
+      "scheduler_required": false,
+      "adaptation_status": "negative-held-no-dispatch",
+      "note": "Fusion head is default off and has a verified negative result; do not submit remote training for it."
+    }
+  ]
+}
